@@ -4,7 +4,7 @@
   "codeowners": ["@matejzima"],
   "config_flow": true,
   "dependencies": ["frontend", "http"],
-  "documentation": "https://example.invalid/temperature_curve",
+  "documentation": "https://github.com/matejzima/ha-temperature-curve/tree/main/docs",
   "issue_tracker": "https://github.com/matejzima/ha-temperature-curve/issues",
   "integration_type": "helper",
   "iot_class": "calculated",
