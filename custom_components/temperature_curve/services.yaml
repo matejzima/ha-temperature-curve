@@ -1,0 +1,53 @@
+set_points:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: temperature_curve
+    points:
+      required: true
+      example: '[{"time": "06:00", "temperature": 21}, {"time": "22:00", "temperature": 18.5}]'
+      selector:
+        object:
+    preset:
+      required: false
+      example: "Home office"
+      selector:
+        text:
+
+save_preset:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: temperature_curve
+    name:
+      required: true
+      example: "Holiday"
+      selector:
+        text:
+    points:
+      required: false
+      example: '[{"time": "08:00", "temperature": 20}, {"time": "23:00", "temperature": 17}]'
+      selector:
+        object:
+    activate:
+      required: false
+      default: true
+      selector:
+        boolean:
+
+delete_preset:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: temperature_curve
+    name:
+      required: true
+      example: "Holiday"
+      selector:
+        text:

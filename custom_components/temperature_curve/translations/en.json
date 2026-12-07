@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "New temperature curve",
+        "description": "Creates a device with a 24h target temperature curve. Edit the curve with the Temperature Curve card.",
+        "data": {
+          "name": "Name",
+          "min_temp": "Minimum temperature",
+          "max_temp": "Maximum temperature",
+          "precision": "Output precision"
+        },
+        "data_description": {
+          "min_temp": "Lowest value a point can have. The output (curve + offset) is clamped to this.",
+          "max_temp": "Highest value a point can have. The output (curve + offset) is clamped to this.",
+          "precision": "Rounding of the target sensor. Use 0.5 for TRVs to avoid a setpoint update every few minutes during a ramp."
+        }
+      }
+    },
+    "error": {
+      "min_max": "Minimum must be lower than maximum."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Temperature curve options",
+        "data": {
+          "min_temp": "Minimum temperature",
+          "max_temp": "Maximum temperature",
+          "precision": "Output precision"
+        }
+      }
+    },
+    "error": {
+      "min_max": "Minimum must be lower than maximum."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "target_temperature": { "name": "Target temperature" }
+    },
+    "select": {
+      "preset": { "name": "Preset" }
+    },
+    "number": {
+      "offset": { "name": "Offset" }
+    }
+  },
+  "services": {
+    "set_points": {
+      "name": "Set points",
+      "description": "Replaces all points of a preset (the active one by default).",
+      "fields": {
+        "entity_id": { "name": "Entity", "description": "Any entity of the Temperature Curve device." },
+        "points": { "name": "Points", "description": "List of {time: HH:MM, temperature: number}." },
+        "preset": { "name": "Preset", "description": "Preset to change. Defaults to the active preset." }
+      }
+    },
+    "save_preset": {
+      "name": "Save preset",
+      "description": "Creates or overwrites a preset.",
+      "fields": {
+        "entity_id": { "name": "Entity", "description": "Any entity of the Temperature Curve device." },
+        "name": { "name": "Name", "description": "Preset name. An existing preset with this name is overwritten." },
+        "points": { "name": "Points", "description": "List of {time: HH:MM, temperature: number}. Copies the active preset when empty." },
+        "activate": { "name": "Activate", "description": "Make it the active preset." }
+      }
+    },
+    "delete_preset": {
+      "name": "Delete preset",
+      "description": "Deletes a preset. The last preset can't be deleted.",
+      "fields": {
+        "entity_id": { "name": "Entity", "description": "Any entity of the Temperature Curve device." },
+        "name": { "name": "Name", "description": "Preset to delete." }
+      }
+    }
+  }
+}
